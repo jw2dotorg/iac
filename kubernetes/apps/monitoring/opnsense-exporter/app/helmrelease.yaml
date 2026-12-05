@@ -18,7 +18,7 @@ spec:
           app:
             image:
               repository: ghcr.io/athennamind/opnsense-exporter
-              tag: 0.0.20
+              tag: 0.0.23
             args:
               - --exporter.instance-label=gw
               - --web.listen-address=:8080
