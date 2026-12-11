@@ -1,0 +1,193 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: rhdh
+spec:
+  interval: 1h
+  chart:
+    spec:
+      chart: redhat-developer-hub
+      version: 2.1.0
+      sourceRef:
+        kind: HelmRepository
+        name: openshift-helm-charts
+  install:
+    remediation:
+      retries: 3
+  upgrade:
+    cleanupOnFail: true
+    remediation:
+      retries: 3
+  values:
+    fullnameOverride: rhdh
+    host: "rhdh.${SECRET_OG_DOMAIN}"
+
+    # Use Red Hat's public unauthenticated registry (exact same 2.1.0 digest as registry.redhat.io)
+    image:
+      registry: registry.access.redhat.com
+      repository: rhdh/rhdh-hub-rhel10
+      digest: "sha256:def251bcdedfe8108c9e3c7372e842b58c2ec163fcbdfad810b461198aa5b1d7"
+
+    podAnnotations:
+      reloader.stakater.com/auto: "true"
+
+    auth:
+      backend:
+        enabled: true
+        existingSecretRef:
+          name: rhdh-secret
+          key: BACKEND_SECRET
+
+    extraEnvFrom:
+      - secretRef:
+          name: rhdh-secret
+
+    extraEnv:
+      - name: OIDC_METADATA_URL
+        value: "https://sso.${SECRET_OG_DOMAIN}/application/o/rhdh/.well-known/openid-configuration"
+
+    # Initialize single 'rhdh' database & user on shared CloudNative-PG cluster
+    preInitContainers:
+      - name: init-db
+        image: ghcr.io/home-operations/postgres-init:18
+        imagePullPolicy: IfNotPresent
+        envFrom:
+          - secretRef:
+              name: rhdh-db-init
+        resources:
+          requests:
+            cpu: 10m
+            memory: 32Mi
+          limits:
+            memory: 128Mi
+
+    # Disable embedded PostgreSQL and point to Talos CloudNative-PG postgres18
+    postgresql:
+      enabled: false
+      # Used only by chart's wait-for-db init container (already cached on cluster nodes)
+      image:
+        registry: ghcr.io
+        repository: cloudnative-pg/postgresql
+        tag: "18.0"
+        digest: ""
+
+    externalDatabase:
+      host: postgres18-rw.database.svc.cluster.local
+      port: 5432
+      user: rhdh
+      existingSecretRef:
+        name: rhdh-secret
+        key: POSTGRES_PASSWORD
+
+    # Disable Lightspeed (Intelligent Assistant) & Orchestrator for basic demo
+    # Set enabled: true later when ready to test AI / Serverless Workflows
+    intelligentAssistant:
+      enabled: false
+    orchestrator:
+      enabled: false
+
+    # Vanilla Kubernetes routing via Envoy Gateway HTTPRoute
+    openshift:
+      route:
+        enabled: false
+    ingress:
+      enabled: false
+    httpRoute:
+      enabled: false
+
+    # Minimal demo footprint: emptyDir for extracted plugins, modest CPU/Memory requests
+    dynamicPlugins:
+      includes:
+        - dynamic-plugins.default.yaml
+      volume:
+        type: emptyDir
+      initContainer:
+        resources:
+          requests:
+            cpu: 50m
+            memory: 256Mi
+          limits:
+            memory: 1536Mi
+      plugins:
+        - package: "ref://backstage-community-plugin-analytics-provider-segment"
+          enabled: false
+        - package: "ref://backstage-plugin-auth-backend-module-oidc-provider"
+          enabled: true
+        - package: "ref://backstage-community-plugin-rbac"
+          enabled: true
+
+    resources:
+      requests:
+        cpu: 50m
+        memory: 512Mi
+      limits:
+        memory: 1536Mi
+
+    # Allow extra time on first boot for Knex schema migrations across plugins
+    startupProbe:
+      httpGet:
+        path: "/.backstage/health/v1/liveness"
+        port: "backend"
+        scheme: "HTTP"
+      initialDelaySeconds: 30
+      timeoutSeconds: 4
+      periodSeconds: 15
+      successThreshold: 1
+      failureThreshold: 10
+
+    test:
+      enabled: false
+
+    appConfig:
+      app:
+        title: Red Hat Developer Hub (Demo)
+        baseUrl: 'https://{{- include "rhdh.hostname" . }}'
+      backend:
+        baseUrl: 'https://{{- include "rhdh.hostname" . }}'
+        cors:
+          origin: 'https://{{- include "rhdh.hostname" . }}'
+        database:
+          client: pg
+          # Store per-plugin tables as schemas inside single 'rhdh' DB instead of creating 12+ DBs
+          pluginDivisionMode: schema
+          connection:
+            host: ${POSTGRES_HOST}
+            port: ${POSTGRES_PORT}
+            user: ${POSTGRES_USER}
+            password: ${POSTGRES_PASSWORD}
+            database: rhdh
+        auth:
+          externalAccess:
+            - type: legacy
+              options:
+                subject: legacy-default-config
+                secret: ${BACKEND_SECRET}
+      signInPage: oidc
+      auth:
+        environment: production
+        session:
+          secret: ${SESSION_SECRET}
+        providers:
+          oidc:
+            production:
+              metadataUrl: ${OIDC_METADATA_URL}
+              clientId: ${OIDC_CLIENT_ID}
+              clientSecret: ${OIDC_CLIENT_SECRET}
+              prompt: auto
+              signIn:
+                resolvers:
+                  # Maps <localpart>@domain email from Authentik to user:default/<localpart>
+                  - resolver: emailLocalPartMatchingUserEntityName
+                    dangerouslyAllowSignInWithoutUserInCatalog: true
+      permission:
+        enabled: true
+        rbac:
+          admin:
+            users:
+              - name: "user:default/${RHDH_ADMIN_USER}"
+          pluginsWithPermission:
+            - catalog
+            - scaffolder
+            - permission
