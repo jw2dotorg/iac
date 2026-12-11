@@ -153,28 +153,28 @@ spec:
           # Store per-plugin tables as schemas inside single 'rhdh' DB instead of creating 12+ DBs
           pluginDivisionMode: schema
           connection:
-            host: ${POSTGRES_HOST}
-            port: ${POSTGRES_PORT}
-            user: ${POSTGRES_USER}
-            password: ${POSTGRES_PASSWORD}
+            host: $${POSTGRES_HOST}
+            port: $${POSTGRES_PORT}
+            user: $${POSTGRES_USER}
+            password: $${POSTGRES_PASSWORD}
             database: rhdh
         auth:
           externalAccess:
             - type: legacy
               options:
                 subject: legacy-default-config
-                secret: ${BACKEND_SECRET}
+                secret: $${BACKEND_SECRET}
       signInPage: oidc
       auth:
         environment: production
         session:
-          secret: ${SESSION_SECRET}
+          secret: $${SESSION_SECRET}
         providers:
           oidc:
             production:
-              metadataUrl: ${OIDC_METADATA_URL}
-              clientId: ${OIDC_CLIENT_ID}
-              clientSecret: ${OIDC_CLIENT_SECRET}
+              metadataUrl: $${OIDC_METADATA_URL}
+              clientId: $${OIDC_CLIENT_ID}
+              clientSecret: $${OIDC_CLIENT_SECRET}
               prompt: auto
               signIn:
                 resolvers:
@@ -186,7 +186,7 @@ spec:
         rbac:
           admin:
             users:
-              - name: "user:default/${RHDH_ADMIN_USER}"
+              - name: "user:default/$${RHDH_ADMIN_USER}"
           pluginsWithPermission:
             - catalog
             - scaffolder
