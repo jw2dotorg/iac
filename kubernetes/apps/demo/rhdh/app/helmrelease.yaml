@@ -24,6 +24,22 @@ spec:
     fullnameOverride: rhdh
     host: "rhdh.${SECRET_OG_DOMAIN}"
 
+    # Skip legacy access.redhat.com/webassets sigstore HTTP checks during init (all plugins are sha256 digest-pinned)
+    extraDeploy:
+      - |
+        apiVersion: v1
+        kind: ConfigMap
+        metadata:
+          name: rhdh-containers-policy
+        data:
+          policy.json: |
+            {"default":[{"type":"insecureAcceptAnything"}]}
+
+    extraVolumes:
+      - name: containers-policy
+        configMap:
+          name: rhdh-containers-policy
+
     # Use Red Hat's public unauthenticated registry (exact same 2.1.0 digest as registry.redhat.io)
     image:
       registry: registry.access.redhat.com
@@ -104,6 +120,11 @@ spec:
       volume:
         type: emptyDir
       initContainer:
+        extraVolumeMounts:
+          - name: containers-policy
+            mountPath: /etc/containers/policy.json
+            subPath: policy.json
+            readOnly: true
         resources:
           requests:
             cpu: 50m
