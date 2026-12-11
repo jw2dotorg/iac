@@ -67,7 +67,7 @@ spec:
     # Initialize single 'rhdh' database & user on shared CloudNative-PG cluster
     preInitContainers:
       - name: init-db
-        image: ghcr.io/home-operations/postgres-init:18
+        image: ghcr.io/home-operations/postgres-init:19
         imagePullPolicy: IfNotPresent
         envFrom:
           - secretRef:
