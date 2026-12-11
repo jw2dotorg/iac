@@ -11,5 +11,6 @@ configMapGenerator:
   - name: authentik-blueprints
     files:
       - ./blueprints/gramps.yaml
+      - ./blueprints/rhdh.yaml
 generatorOptions:
   disableNameSuffixHash: true

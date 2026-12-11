@@ -10,3 +10,4 @@ components:
 resources:
   - ./namespace.yaml
   - ./angular/ks.yaml
+  - ./rhdh/ks.yaml
