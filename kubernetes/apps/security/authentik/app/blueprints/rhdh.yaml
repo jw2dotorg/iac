@@ -12,12 +12,7 @@ entries:
       invalidation_flow: !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
       grant_types:
         - authorization_code
-        - implicit
-        - hybrid
         - refresh_token
-        - client_credentials
-        - password
-        - urn:ietf:params:oauth:grant_type:device_code
       client_type: confidential
       client_id: !Env RHDH_OAUTH_CLIENT_ID
       client_secret: !Env RHDH_OAUTH_CLIENT_SECRET
