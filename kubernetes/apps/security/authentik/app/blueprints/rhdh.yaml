@@ -3,6 +3,21 @@ version: 1
 metadata:
   name: rhdh-oidc
 entries:
+  # Backstage's OIDC authenticator ignores userinfo.email unless email_verified === true,
+  # whereas Authentik's default scope-email mapping hardcodes email_verified: False.
+  - model: authentik_providers_oauth2.scopemapping
+    id: scope-rhdh-email
+    identifiers:
+      name: "rhdh-email-verified"
+    attrs:
+      scope_name: email
+      description: "Email address (verified for Backstage/RHDH)"
+      expression: |
+        return {
+            "email": request.user.email,
+            "email_verified": bool(request.user.email),
+        }
+
   - model: authentik_providers_oauth2.oauth2provider
     id: provider-rhdh
     identifiers:
@@ -22,7 +37,7 @@ entries:
           url: "https://rhdh.${SECRET_OG_DOMAIN}/api/auth/oidc/handler/frame"
       property_mappings:
         - !Find [authentik_providers_oauth2.scopemapping, [managed, goauthentik.io/providers/oauth2/scope-openid]]
-        - !Find [authentik_providers_oauth2.scopemapping, [managed, goauthentik.io/providers/oauth2/scope-email]]
+        - !KeyOf scope-rhdh-email
         - !Find [authentik_providers_oauth2.scopemapping, [managed, goauthentik.io/providers/oauth2/scope-profile]]
 
   - model: authentik_core.application
