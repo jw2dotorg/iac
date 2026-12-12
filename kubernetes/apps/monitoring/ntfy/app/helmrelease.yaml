@@ -48,7 +48,7 @@ spec:
           app:
             image:
               repository: binwiederhier/ntfy
-              tag: v2.38.3
+              tag: v2.38.4
             command:
               - ntfy
               - serve
