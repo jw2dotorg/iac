@@ -8,3 +8,9 @@ resources:
   - ./helmrelease.yaml
   - ./httproute.yaml
   - ./networkpolicy.yaml
+configMapGenerator:
+  - name: rhdh-catalog-org
+    files:
+      - ./resources/catalog-org.yaml
+generatorOptions:
+  disableNameSuffixHash: true

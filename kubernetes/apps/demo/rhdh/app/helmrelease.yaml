@@ -39,6 +39,15 @@ spec:
       - name: containers-policy
         configMap:
           name: rhdh-containers-policy
+      - name: catalog-org
+        configMap:
+          name: rhdh-catalog-org
+
+    extraVolumeMounts:
+      - name: catalog-org
+        mountPath: /opt/app-root/src/catalog-org.yaml
+        subPath: catalog-org.yaml
+        readOnly: true
 
     # Use Red Hat's public unauthenticated registry (exact same 2.1.0 digest as registry.redhat.io)
     image:
@@ -202,10 +211,20 @@ spec:
                   # Maps <localpart>@domain email from Authentik to user:default/<localpart>
                   - resolver: emailLocalPartMatchingUserEntityName
                     dangerouslyAllowSignInWithoutUserInCatalog: true
+      catalog:
+        rules:
+          - allow: [Component, System, Group, User, Resource, Location, Template, API]
+        locations:
+          - type: file
+            target: /opt/app-root/src/catalog-org.yaml
+            rules:
+              - allow: [User, Group]
       permission:
         enabled: true
         rbac:
           admin:
+            superUsers:
+              - name: "user:default/$${RHDH_ADMIN_USER}"
             users:
               - name: "user:default/$${RHDH_ADMIN_USER}"
           pluginsWithPermission:
