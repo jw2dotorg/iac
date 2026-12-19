@@ -111,13 +111,6 @@
       commitMessageTopic: "tool {{depName}}",
     },
     {
-      description: "Disable auto-merge for Talos/Kubernetes core images (require coordinated manual upgrades)",
-      matchDatasources: ["docker"],
-      matchPackageNames: ["ghcr.io/siderolabs/kubelet", "ghcr.io/siderolabs/installer"],
-      automerge: false,
-      labels: ["type/talos-upgrade"],
-    },
-    {
       matchUpdateTypes: ["major"],
       labels: ["type/major"],
     },
@@ -160,6 +153,13 @@
       matchDatasources: ["docker"],
       matchPackageNames: ["ghcr.io/dragonflydb/operator"],
       sourceUrl: "https://github.com/dragonflydb/dragonfly-operator",
+    },
+    {
+      description: "Disable auto-merge for Talos/Kubernetes core images (require coordinated manual upgrades)",
+      matchDatasources: ["docker"],
+      matchPackageNames: ["ghcr.io/siderolabs/kubelet", "ghcr.io/siderolabs/installer"],
+      automerge: false,
+      addLabels: ["type/talos-upgrade"],
     },
   ],
   customManagers: [

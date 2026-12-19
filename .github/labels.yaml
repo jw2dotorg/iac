@@ -40,6 +40,8 @@
   color: "ff9800"
 - name: type/major
   color: "f6412d"
+- name: type/talos-upgrade
+  color: "d93f0b"
 # Uncategorized
 - name: community
   color: "370fb2"
