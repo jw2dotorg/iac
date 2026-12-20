@@ -18,3 +18,4 @@ resources:
   - ./external-dns-technitium/ks.yaml
   - ./technitium-dns-companion/ks.yaml
   - ./omada-controller/ks.yaml
+  - ./webssh/ks.yaml

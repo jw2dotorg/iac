@@ -12,5 +12,6 @@ configMapGenerator:
     files:
       - ./blueprints/gramps.yaml
       - ./blueprints/rhdh.yaml
+      - ./blueprints/webssh.yaml
 generatorOptions:
   disableNameSuffixHash: true
