@@ -46,8 +46,10 @@ spec:
               repository: ghcr.io/bifrost0x/webssh
               tag: 3.6.2
             env:
-              DEPLOYMENT_PROFILE: "production"
+              DEPLOYMENT_PROFILE: "homelab"
               WEBSSH_ORIGIN: "https://webssh.${SECRET_DOMAIN}"
+              CORS_ORIGINS: "https://webssh.${SECRET_DOMAIN}"
+              BLOCK_INTERNAL_SSH: "false"
               TRUSTED_PROXIES: "1"
               SESSION_COOKIE_SECURE: "true"
               TOTP_ENABLED: "true"
