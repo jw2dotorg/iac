@@ -25,7 +25,7 @@ spec:
           app:
             image:
               repository: ghcr.io/bifrost0x/webssh
-              tag: 3.6.1
+              tag: 3.6.2
             env:
               DEPLOYMENT_PROFILE: "production"
               WEBSSH_ORIGIN: "https://webssh.${SECRET_DOMAIN}"
