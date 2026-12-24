@@ -1,0 +1,87 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s/helm-charts/main/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: &app litellm
+spec:
+  interval: 1h
+  chartRef:
+    kind: OCIRepository
+    name: litellm
+  values:
+    controllers:
+      litellm:
+        annotations:
+          reloader.stakater.com/auto: "true"
+        initContainers:
+          init-db:
+            image:
+              repository: ghcr.io/home-operations/postgres-init
+              tag: 18
+            envFrom:
+              - secretRef:
+                  name: litellm-secret
+        containers:
+          app:
+            image:
+              repository: ghcr.io/berriai/litellm
+              tag: main-stable
+            args:
+              - --config
+              - /app/config.yaml
+              - --port
+              - "4000"
+            env:
+              TZ: ${TZ}
+              STORE_MODEL_IN_DB: "False"
+              PROXY_BASE_URL: "https://ai.${SECRET_OG_DOMAIN}"
+              GENERIC_AUTHORIZATION_ENDPOINT: "https://sso.${SECRET_OG_DOMAIN}/application/o/authorize/"
+              GENERIC_TOKEN_ENDPOINT: "https://sso.${SECRET_OG_DOMAIN}/application/o/token/"
+              GENERIC_USERINFO_ENDPOINT: "https://sso.${SECRET_OG_DOMAIN}/application/o/userinfo/"
+              GENERIC_SCOPE: "openid profile email"
+            envFrom:
+              - secretRef:
+                  name: litellm-secret
+            probes:
+              liveness: &probes
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /health/liveliness
+                    port: &port 4000
+                  initialDelaySeconds: 30
+                  periodSeconds: 30
+                  timeoutSeconds: 10
+                  failureThreshold: 3
+              readiness:
+                <<: *probes
+                spec:
+                  httpGet:
+                    path: /health/readiness
+                    port: *port
+                  initialDelaySeconds: 30
+                  periodSeconds: 15
+                  timeoutSeconds: 10
+                  failureThreshold: 3
+            resources:
+              requests:
+                cpu: 100m
+                memory: 512Mi
+              limits:
+                memory: 2Gi
+    service:
+      app:
+        controller: *app
+        ports:
+          http:
+            port: *port
+    persistence:
+      config:
+        type: configMap
+        name: litellm-config
+        globalMounts:
+          - path: /app/config.yaml
+            subPath: config.yaml
+            readOnly: true

@@ -1,0 +1,44 @@
+# LiteLLM Proxy Configuration (GitOps source of truth)
+# Backend GPU workers run on the Proxmox LXC `local-ai` (RTX 3060 12 GB).
+#
+# In-cluster URL: http://litellm.ai.svc.cluster.local:4000/v1
+# HTTPS URL:      https://ai.<domain>/v1
+
+model_list:
+  # Primary local chat model served by llama-chat on Proxmox LXC
+  - model_name: local-chat
+    litellm_params:
+      model: openai/local-chat
+      api_base: http://local-ai:8080/v1
+      api_key: os.environ/LLAMA_API_KEY
+    model_info:
+      mode: chat
+
+  # Alias for Paperless-AI / Paperless-GPT
+  - model_name: paperless
+    litellm_params:
+      model: openai/local-chat
+      api_base: http://local-ai:8080/v1
+      api_key: os.environ/LLAMA_API_KEY
+    model_info:
+      mode: chat
+
+  # Local embeddings model served by llama-embed on Proxmox LXC
+  - model_name: local-embed
+    litellm_params:
+      model: openai/local-embed
+      api_base: http://local-ai:8081/v1
+      api_key: os.environ/LLAMA_API_KEY
+    model_info:
+      mode: embedding
+
+litellm_settings:
+  drop_params: true
+  telemetry: false
+  request_timeout: 300
+  num_retries: 2
+  cache: false
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  disable_spend_logs: false
