@@ -16,4 +16,5 @@ resources:
   - ./karakeep/ks.yaml
   - ./silverbullet/ks.yaml
   - ./paperless/ks.yaml
+  - ./paperless-ai/ks.yaml
   - ./wishlist/ks.yaml
