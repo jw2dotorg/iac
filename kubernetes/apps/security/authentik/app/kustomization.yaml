@@ -11,6 +11,7 @@ configMapGenerator:
   - name: authentik-blueprints
     files:
       - ./blueprints/gramps.yaml
+      - ./blueprints/litellm.yaml
       - ./blueprints/rhdh.yaml
       - ./blueprints/webssh.yaml
 generatorOptions:
