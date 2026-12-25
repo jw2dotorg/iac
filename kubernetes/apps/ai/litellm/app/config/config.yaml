@@ -42,3 +42,4 @@ litellm_settings:
 general_settings:
   master_key: os.environ/LITELLM_MASTER_KEY
   disable_spend_logs: false
+  disable_env_credential_login: true
