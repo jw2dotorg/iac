@@ -9,7 +9,7 @@ model_list:
   - model_name: local-chat
     litellm_params:
       model: openai/local-chat
-      api_base: http://local-ai:8080/v1
+      api_base: http://local-ai.${SECRET_DOMAIN}:8080/v1
       api_key: os.environ/LLAMA_API_KEY
     model_info:
       mode: chat
@@ -18,7 +18,7 @@ model_list:
   - model_name: paperless
     litellm_params:
       model: openai/local-chat
-      api_base: http://local-ai:8080/v1
+      api_base: http://local-ai.${SECRET_DOMAIN}:8080/v1
       api_key: os.environ/LLAMA_API_KEY
     model_info:
       mode: chat
@@ -27,7 +27,7 @@ model_list:
   - model_name: local-embed
     litellm_params:
       model: openai/local-embed
-      api_base: http://local-ai:8081/v1
+      api_base: http://local-ai.${SECRET_DOMAIN}:8081/v1
       api_key: os.environ/LLAMA_API_KEY
     model_info:
       mode: embedding
