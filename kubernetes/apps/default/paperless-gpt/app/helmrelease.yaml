@@ -22,7 +22,7 @@ spec:
             env:
               TZ: ${TZ}
               LOG_LEVEL: info
-              PAPERLESS_BASE_URL: http://paperless.default.svc.cluster.local:8000
+              PAPERLESS_BASE_URL: https://paperless.${SECRET_OG_DOMAIN}
               LLM_PROVIDER: openai
               LLM_MODEL: paperless
               OPENAI_API_BASE_URL: http://litellm.ai.svc.cluster.local:4000/v1
