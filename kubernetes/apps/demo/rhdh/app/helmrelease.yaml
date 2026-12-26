@@ -9,7 +9,7 @@ spec:
   chart:
     spec:
       chart: redhat-developer-hub
-      version: 2.1.0
+      version: 2.1.1
       sourceRef:
         kind: HelmRepository
         name: openshift-helm-charts
