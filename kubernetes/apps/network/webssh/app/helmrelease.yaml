@@ -44,7 +44,7 @@ spec:
           app:
             image:
               repository: ghcr.io/bifrost0x/webssh
-              tag: 3.6.2
+              tag: 3.6.4
             env:
               DEPLOYMENT_PROFILE: "homelab"
               WEBSSH_ORIGIN: "https://webssh.${SECRET_DOMAIN}"
