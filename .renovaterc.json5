@@ -14,6 +14,7 @@
     title: 'Renovate Dashboard :robot:',
   },
   platformAutomerge: true,
+  minimumReleaseAge: '3 days',
   schedule: [
     'every weekend',
   ],
@@ -70,6 +71,7 @@
     },
     {
       description: 'Auto-merge GitHub Actions',
+      groupName: 'github-actions',
       matchManagers: [
         'github-actions',
       ],
@@ -85,6 +87,7 @@
     },
     {
       description: 'Auto-merge Mise Tools',
+      groupName: 'mise tools',
       matchManagers: [
         'mise',
       ],
