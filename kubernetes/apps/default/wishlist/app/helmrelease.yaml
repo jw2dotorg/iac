@@ -23,7 +23,7 @@ spec:
           app:
             image:
               repository: dsavell/grav
-              tag: admin-1.7.46
+              tag: admin-2.2.48
             env:
               PUID: "1000"
               PGID: "1000"
