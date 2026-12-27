@@ -23,6 +23,7 @@ spec:
           app:
             image:
               repository: dsavell/grav
+              # renovate: datasource=docker depName=dsavell/grav
               tag: admin-2.2.48
             env:
               PUID: "1000"
