@@ -255,6 +255,16 @@
         'type/talos-upgrade',
       ],
     },
+    {
+      description: 'Track dsavell/grav admin-X.Y.Z tags',
+      matchDatasources: [
+        'docker',
+      ],
+      matchPackageNames: [
+        'dsavell/grav',
+      ],
+      versioning: 'regex:^admin-(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)$',
+    },
   ],
   customManagers: [
     {
