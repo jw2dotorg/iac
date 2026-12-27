@@ -72,3 +72,10 @@ spec:
         existingClaim: *app
         globalMounts:
           - path: /app/config
+      tmp:
+        type: emptyDir
+        globalMounts:
+          - path: /tmp
+            subPath: tmp
+          - path: /app/.next/cache
+            subPath: next-cache
