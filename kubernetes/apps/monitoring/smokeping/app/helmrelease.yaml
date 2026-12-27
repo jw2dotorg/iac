@@ -23,7 +23,7 @@ spec:
           main:
             image:
               repository: ghcr.io/linuxserver/smokeping
-              tag: 2.9.0
+              tag: 2.9.0-r0-ls196
             env:
               PUID: "1000"
               PGID: "1000"
