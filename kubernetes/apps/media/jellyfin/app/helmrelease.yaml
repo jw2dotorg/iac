@@ -28,7 +28,7 @@ spec:
           app:
             image:
               repository: jellyfin/jellyfin
-              tag: 10.11.11
+              tag: "12.4"
             securityContext:
               privileged: true
             probes:
