@@ -17,7 +17,7 @@ spec:
           app:
             image:
               repository: ghcr.io/techsquidtv/cliparr
-              tag: latest
+              tag: 3.1.4
             envFrom:
               - secretRef:
                   name: *app
