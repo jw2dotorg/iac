@@ -9,6 +9,8 @@ on:
       - synchronize
       - labeled
 
+permissions: {}
+
 jobs:
   auto-approve:
     name: Auto Approve
