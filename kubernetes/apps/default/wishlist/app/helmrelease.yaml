@@ -22,6 +22,27 @@ spec:
       wishlist:
         annotations:
           reloader.stakater.com/auto: "true"
+        initContainers:
+          init-gantry5:
+            image:
+              repository: dsavell/grav
+              # renovate: datasource=docker depName=dsavell/grav
+              tag: admin-2.2.48
+            env:
+              # renovate: datasource=github-releases depName=gantry/gantry5
+              GANTRY_VERSION: "5.6.10"
+            command: ["/bin/sh", "-ec"]
+            args:
+              - |
+                mkdir -p /gantry/plugins /gantry/themes
+                rm -rf /gantry/plugins/gantry5 /gantry/themes/g5_helium
+                curl -fsSL "https://github.com/gantry/gantry5/releases/download/${GANTRY_VERSION}/grav-pkg_gantry5_v${GANTRY_VERSION}.zip" -o /tmp/gantry5.zip
+                curl -fsSL "https://github.com/gantry/gantry5/releases/download/${GANTRY_VERSION}/grav-tpl_g5_helium_v${GANTRY_VERSION}.zip" -o /tmp/g5_helium.zip
+                unzip -qo /tmp/gantry5.zip -d /gantry/plugins
+                unzip -qo /tmp/g5_helium.zip -d /gantry/themes
+                rm -f /tmp/gantry5.zip /tmp/g5_helium.zip
+                chown -R 33:1000 /gantry/plugins/gantry5 /gantry/themes/g5_helium
+                chmod -R g+rwX /gantry/plugins/gantry5 /gantry/themes/g5_helium
         containers:
           app:
             image:
@@ -58,6 +79,17 @@ spec:
                 port: *port
 
     persistence:
+      gantry:
+        type: emptyDir
+        advancedMounts:
+          wishlist:
+            init-gantry5:
+              - path: /gantry
+            app:
+              - path: /var/www/html/user/plugins/gantry5
+                subPath: plugins/gantry5
+              - path: /var/www/html/user/themes/g5_helium
+                subPath: themes/g5_helium
       config:
         existingClaim: *app
         globalMounts:
