@@ -79,6 +79,15 @@ spec:
                 port: *port
 
     persistence:
+      nginx-config:
+        type: configMap
+        name: wishlist-nginx
+        advancedMounts:
+          wishlist:
+            app:
+              - path: /etc/nginx/conf.d/grav.conf.template
+                subPath: grav.conf.template
+                readOnly: true
       gantry:
         type: emptyDir
         advancedMounts:
