@@ -6,7 +6,7 @@ metadata:
 spec:
   chartRef:
     kind: OCIRepository
-    name: external-dns
+    name: external-dns-opnsense
   interval: 30m
   install:
     remediation:

@@ -6,7 +6,7 @@ metadata:
 spec:
   chartRef:
     kind: OCIRepository
-    name: external-dns
+    name: external-dns-technitium
   interval: 1h
   values:
     fullnameOverride: *app

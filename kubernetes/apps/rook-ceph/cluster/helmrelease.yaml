@@ -93,6 +93,7 @@ spec:
         parentRefs:
           - name: envoy-internal
             namespace: network
+            sectionName: https
 
     cephBlockPools:
       - name: ceph-blockpool
