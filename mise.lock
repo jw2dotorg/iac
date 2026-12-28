@@ -1007,6 +1007,7 @@ provenance = "github-attestations"
 version = "2.9.2"
 backend = "pipx:makejinja"
 specifiers = ["2.9.2"]
+uv = { path = ".mise/locks/pipx-makejinja/2.9.2", digest = "sha256:5ae28e8ad17d366e8f3abc99b2513ad0faa5a6b212818e7b62cb481afebf979c" }
 
 [[tools.python]]
 version = "3.15.3"
