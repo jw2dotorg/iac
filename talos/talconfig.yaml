@@ -79,6 +79,7 @@ patches:
   - "@./patches/global/machine-sysctls.yaml"
   - "@./patches/global/machine-time.yaml"
   - "@./patches/global/openebs-local.yaml"
+  - "@./patches/global/tuppr.yaml"
 
 # Controller patches
 controlPlane:
