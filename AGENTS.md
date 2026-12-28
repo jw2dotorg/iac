@@ -166,3 +166,8 @@ All tools are managed via Mise (.mise.toml):
 - Validate Talos config: `talhelper validate -c .`
 - Decrypt secrets: `sops --decrypt file.yaml`
 - Check cluster status: `kubectl get nodes -o wide`
+
+## Pull Requests
+
+- Keep PR descriptions to a brief 1–2 sentence summary with no section headers (omit `Summary`, `Next Steps`, and `Follow-up` sections).
+- Do not include a `Validation` section for checks that CI already runs; mention only relevant non-CI context (e.g., live cluster checks or prerequisites).
