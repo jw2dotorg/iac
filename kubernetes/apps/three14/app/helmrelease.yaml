@@ -6,9 +6,12 @@ metadata:
   namespace: three14
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: three14
+    spec:
+      url: oci://ghcr.io/bjw-s-labs/helm/app-template
+      ref:
+        tag: 5.5.1
   values:
     controllers:
       main:

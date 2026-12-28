@@ -4,9 +4,12 @@ kind: HelmRelease
 metadata:
   name: angular
 spec:
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: angular
+    spec:
+      url: oci://ghcr.io/bjw-s-labs/helm/app-template
+      ref:
+        tag: 5.5.1
   interval: 1h
   values:
     controllers:
