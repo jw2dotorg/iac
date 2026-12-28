@@ -4,8 +4,6 @@ name: "Zizmor"
 on:
   pull_request:
     branches: ["main"]
-    paths:
-      - ".github/workflows/**"
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.number || github.ref }}
