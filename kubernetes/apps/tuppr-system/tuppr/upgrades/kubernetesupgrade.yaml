@@ -6,8 +6,8 @@ metadata:
 spec:
   kubernetes:
     # Step one minor at a time:
-    # v1.36.2 -> v1.36.8 -> v1.37.x -> v1.38.0
-    version: v1.36.8
+    # v1.36.2 -> v1.36.8 -> v1.37.4 -> v1.38.0
+    version: v1.37.4
   healthChecks:
     - apiVersion: ceph.rook.io/v1
       kind: CephCluster
