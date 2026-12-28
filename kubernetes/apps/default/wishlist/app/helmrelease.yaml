@@ -61,4 +61,11 @@ spec:
       config:
         existingClaim: *app
         globalMounts:
-          - path: /var/www/grav/user
+          - path: /var/www/html/user/accounts
+            subPath: accounts
+          - path: /var/www/html/user/config
+            subPath: config
+          - path: /var/www/html/user/data
+            subPath: data
+          - path: /var/www/html/user/pages
+            subPath: pages
