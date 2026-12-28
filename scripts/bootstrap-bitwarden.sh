@@ -3,10 +3,8 @@ set -Eeuo pipefail
 set +x
 
 # Bootstrap external-secrets/bws-access-token from the Bitwarden Secrets Manager
-# "bootstrap" project. Requires BWS_ACCESS_TOKEN with access to that project.
+# "bootstrap" project. Uses BWS_ACCESS_TOKEN or ~/.config/bws/config.
 # Pass --talos to write talos/talsecret.yaml (do not commit it!).
-
-: "${BWS_ACCESS_TOKEN:?Set BWS_ACCESS_TOKEN (workstation token with access to the bootstrap project)}"
 
 BOOTSTRAP_PROJECT_ID="${BWS_BOOTSTRAP_PROJECT_ID:-$(
     bws project list -o json | jq -er '.[] | select(.name == "bootstrap") | .id'
