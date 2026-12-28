@@ -64,6 +64,8 @@ spec:
         ports:
           http:
             port: &port 80
+          admin:
+            port: &adminPort 8080
     route:
       app:
         hostnames:
@@ -77,6 +79,17 @@ spec:
           - backendRefs:
               - name: *app
                 port: *port
+      admin:
+        hostnames:
+          - "{{ .Release.Name }}-admin.${SECRET_DOMAIN}"
+        parentRefs:
+          - name: envoy-internal
+            namespace: network
+            sectionName: https
+        rules:
+          - backendRefs:
+              - name: *app
+                port: *adminPort
 
     persistence:
       nginx-config:
@@ -87,6 +100,9 @@ spec:
             app:
               - path: /etc/nginx/conf.d/grav.conf.template
                 subPath: grav.conf.template
+                readOnly: true
+              - path: /etc/nginx/snippets/grav-common.conf
+                subPath: grav-common.conf
                 readOnly: true
       gantry:
         type: emptyDir

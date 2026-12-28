@@ -1,109 +1,27 @@
+# Public listener (envoy-external / Cloudflare Tunnel): /admin and /api are unconditionally blocked
 server {
     listen 80 default_server;
     server_name _;
     client_max_body_size __NGINX_CLIENT_MAX_BODY_SIZE__;
 
-    root /var/www/html;
-    index index.php index.html;
-
-    # Security response headers
-    add_header X-Content-Type-Options "nosniff" always;
-    add_header X-Frame-Options "SAMEORIGIN" always;
-    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
-    add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()" always;
-
-    # Block unusual HTTP methods
-    if ($request_method !~ ^(GET|HEAD|POST|PUT|PATCH|DELETE|OPTIONS)$) {
-        return 405;
+    # Block direct /index.php requests (e.g. /index.php/admin or /index.php?/admin)
+    if ($request_uri ~* "^/+index\.php([/?]|$)") {
+        return 403;
     }
 
-    location / {
-        try_files $uri $uri/ /index.php?$query_string;
+    # Unconditionally block Grav admin and API on the public listener regardless of Host header or casing
+    location ~* ^/(admin|api)(/|$) {
+        return 403;
     }
 
-    ## Begin - Security
-    # Deny hidden files and directories at any depth, except ACME challenges
-    location ~ (^|/)\.(?!well-known(?:/|$)) { return 403; }
+    include /etc/nginx/snippets/grav-common.conf;
+}
 
-    # Deny all direct access to private root folders
-    location ~* ^/(\.git|cache|bin|logs|backup|tmp|webserver-configs|tests)(/|$) { return 403; }
+# Internal listener (envoy-internal only): full Grav including /admin and /api
+server {
+    listen 8080 default_server;
+    server_name _;
+    client_max_body_size __NGINX_CLIENT_MAX_BODY_SIZE__;
 
-    # Deny sensitive root files
-    location ~* ^/(LICENSE\.txt|composer\.lock|composer\.json|nginx\.conf|web\.config|htaccess\.txt|\.htaccess|package\.json|package-lock\.json|README\.md|CHANGELOG\.md|CONTRIBUTING\.md|CODE_OF_CONDUCT\.md|SECURITY\.md)$ { return 403; }
-
-    # Deny .env files anywhere
-    location ~ /\.env(\.|$) { return 403; }
-
-    # Deny all direct access to user/config and user/accounts (no public avatars used)
-    location ~* ^/user/(env/[^/]+/)?(config|accounts)(/|$) { return 403; }
-
-    # Allow Gantry 5 compiled theme CSS under user/data (must precede the user/data deny)
-    location ~* ^/user/(env/[^/]+/)?data/gantry5/themes/[^/]+/css-compiled/[^/]+\.css$ {
-        try_files $uri =404;
-        expires 30d;
-        access_log off;
-    }
-
-    # Deny everything else under user/data (flex indexes, licenses, session data, YAML configs, probes)
-    location ~* ^/user/(env/[^/]+/)?data(/|$) { return 403; }
-
-    # Allow only static raster images under user/pages (pages.media_route_urls is false);
-    # deny raw Markdown source and all other files under user/pages
-    location ~* ^/user/pages/.*\.(jpe?g|png|gif|webp|avif|bmp|ico)$ {
-        try_files $uri =404;
-        expires 30d;
-        access_log off;
-    }
-    location ~* ^/user/pages(/|$) { return 403; }
-
-    # Deny running scripts in public cache/asset folders
-    location ~* ^/(images|assets)/.*\.(php|php2|php3|php4|php5|php7|php8|phar|phtml|pht|phtm|phps|pl|py|cgi|sh|bat)$ { return 403; }
-
-    # Deny scripts and source files inside core system folders
-    location ~* ^/(system|vendor)/.*\.(txt|xml|md|html|htm|shtml|shtm|json|yaml|yml|php|php2|php3|php4|php5|php7|php8|phar|phtml|pht|phtm|phps|pl|py|cgi|twig|sh|bat)$ { return 403; }
-
-    # Deny scripts, source, and backup files inside user folder
-    location ~* ^/user/.*\.(txt|md|json|yaml|yml|bak|old|orig|save|swp|php|php2|php3|php4|php5|php7|php8|phar|phtml|pht|phtm|phps|pl|py|cgi|twig|sh|bat)$ { return 403; }
-
-    # Deny backup, log, config, and source map files anywhere
-    location ~* \.(bak|old|orig|save|swp|sql|log|ini|conf|map)$ { return 403; }
-
-    # Deny Markdown source files on disk while allowing page routes ending in .md
-    location ~* \.md$ {
-        if (-f $request_filename) { return 403; }
-        try_files $uri /index.php?$query_string;
-    }
-    ## End - Security
-
-    ## Begin - Static asset caching (MUST stay below security rules)
-    location ~* /_app/immutable/.*\.(js|css|woff2?)$ {
-        try_files $uri =404;
-        access_log off;
-        add_header Cache-Control "public, max-age=31536000, immutable" always;
-        add_header X-Content-Type-Options "nosniff" always;
-        add_header X-Frame-Options "SAMEORIGIN" always;
-        add_header Referrer-Policy "strict-origin-when-cross-origin" always;
-        add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()" always;
-    }
-
-    location ~* \.(jpe?g|png|gif|webp|avif|bmp|ico|svg|mp4|webm|ogg|ogv|mov|mp3|wav|m4a|flac|css|js|woff2?|ttf|otf|eot)$ {
-        try_files $uri $uri/ /index.php?$query_string;
-        expires 30d;
-        access_log off;
-    }
-    ## End - Static asset caching
-
-    # Run only Grav's front controller through PHP-FPM
-    location = /index.php {
-        include fastcgi_params;
-        fastcgi_param HTTP_HOST $http_host;
-        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
-        fastcgi_hide_header X-Powered-By;
-        fastcgi_pass unix:/run/php/php84-fpm.sock;
-    }
-
-    # Block direct execution of any other PHP file
-    location ~ \.php$ {
-        return 404;
-    }
+    include /etc/nginx/snippets/grav-common.conf;
 }

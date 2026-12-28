@@ -8,5 +8,6 @@ configMapGenerator:
   - name: wishlist-nginx
     files:
       - grav.conf.template=./grav.conf.template
+      - grav-common.conf=./grav-common.conf
 generatorOptions:
   disableNameSuffixHash: true
