@@ -19,3 +19,6 @@ talosconfig
 .venv/
 .DS_Store
 Thumbs.db
+
+# Local decoded Talos secrets (stored in Bitwarden bootstrap project)
+talos/talsecret.yaml
