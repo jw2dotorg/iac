@@ -1,0 +1,26 @@
+---
+apiVersion: tuppr.home-operations.com/v1alpha1
+kind: TalosUpgrade
+metadata:
+  name: talos
+spec:
+  talos:
+    # Pinned to current live version (v1.13.6). Step sequentially:
+    # v1.13.6 -> v1.13.14 -> v1.14.9 -> v1.15.0
+    version: v1.13.6
+  healthChecks:
+    - apiVersion: ceph.rook.io/v1
+      kind: CephCluster
+      name: rook-ceph
+      namespace: rook-ceph
+      expr: status.ceph.health in ["HEALTH_OK", "HEALTH_WARN"]
+    - apiVersion: postgresql.cnpg.io/v1
+      kind: Cluster
+      name: postgres18
+      namespace: database
+      expr: status.readyInstances == status.instances
+    - apiVersion: postgresql.cnpg.io/v1
+      kind: Cluster
+      name: postgres18-immich
+      namespace: database
+      expr: status.readyInstances == status.instances

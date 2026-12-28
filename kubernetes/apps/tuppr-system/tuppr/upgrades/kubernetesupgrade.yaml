@@ -1,0 +1,26 @@
+---
+apiVersion: tuppr.home-operations.com/v1alpha1
+kind: KubernetesUpgrade
+metadata:
+  name: kubernetes
+spec:
+  kubernetes:
+    # Pinned to current live version (v1.36.2). Step one minor at a time:
+    # v1.36.2 -> v1.36.8 -> v1.37.4 -> v1.38.0
+    version: v1.36.2
+  healthChecks:
+    - apiVersion: ceph.rook.io/v1
+      kind: CephCluster
+      name: rook-ceph
+      namespace: rook-ceph
+      expr: status.ceph.health in ["HEALTH_OK", "HEALTH_WARN"]
+    - apiVersion: postgresql.cnpg.io/v1
+      kind: Cluster
+      name: postgres18
+      namespace: database
+      expr: status.readyInstances == status.instances
+    - apiVersion: postgresql.cnpg.io/v1
+      kind: Cluster
+      name: postgres18-immich
+      namespace: database
+      expr: status.readyInstances == status.instances
