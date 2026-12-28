@@ -1,0 +1,238 @@
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: cluster-secrets
+  namespace: ai
+stringData:
+  SECRET_DOMAIN: example.com
+  SECRET_OG_DOMAIN: example.org
+  SECRET_DNS_SERVER: 192.0.2.1
+  SECRET_DNS_SERVER2: 192.0.2.2
+  SECRET_NFS_SERVER: 192.0.2.3
+  SVC_MOSQUITTO_ADDR: 192.0.2.10
+  TZ: UTC
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: cluster-secrets
+  namespace: cert-manager
+stringData:
+  SECRET_DOMAIN: example.com
+  SECRET_OG_DOMAIN: example.org
+  SECRET_DNS_SERVER: 192.0.2.1
+  SECRET_DNS_SERVER2: 192.0.2.2
+  SECRET_NFS_SERVER: 192.0.2.3
+  SVC_MOSQUITTO_ADDR: 192.0.2.10
+  TZ: UTC
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: cluster-secrets
+  namespace: database
+stringData:
+  SECRET_DOMAIN: example.com
+  SECRET_OG_DOMAIN: example.org
+  SECRET_DNS_SERVER: 192.0.2.1
+  SECRET_DNS_SERVER2: 192.0.2.2
+  SECRET_NFS_SERVER: 192.0.2.3
+  SVC_MOSQUITTO_ADDR: 192.0.2.10
+  TZ: UTC
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: cluster-secrets
+  namespace: default
+stringData:
+  SECRET_DOMAIN: example.com
+  SECRET_OG_DOMAIN: example.org
+  SECRET_DNS_SERVER: 192.0.2.1
+  SECRET_DNS_SERVER2: 192.0.2.2
+  SECRET_NFS_SERVER: 192.0.2.3
+  SVC_MOSQUITTO_ADDR: 192.0.2.10
+  TZ: UTC
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: cluster-secrets
+  namespace: demo
+stringData:
+  SECRET_DOMAIN: example.com
+  SECRET_OG_DOMAIN: example.org
+  SECRET_DNS_SERVER: 192.0.2.1
+  SECRET_DNS_SERVER2: 192.0.2.2
+  SECRET_NFS_SERVER: 192.0.2.3
+  SVC_MOSQUITTO_ADDR: 192.0.2.10
+  TZ: UTC
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: cluster-secrets
+  namespace: dev
+stringData:
+  SECRET_DOMAIN: example.com
+  SECRET_OG_DOMAIN: example.org
+  SECRET_DNS_SERVER: 192.0.2.1
+  SECRET_DNS_SERVER2: 192.0.2.2
+  SECRET_NFS_SERVER: 192.0.2.3
+  SVC_MOSQUITTO_ADDR: 192.0.2.10
+  TZ: UTC
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: cluster-secrets
+  namespace: external-secrets
+stringData:
+  SECRET_DOMAIN: example.com
+  SECRET_OG_DOMAIN: example.org
+  SECRET_DNS_SERVER: 192.0.2.1
+  SECRET_DNS_SERVER2: 192.0.2.2
+  SECRET_NFS_SERVER: 192.0.2.3
+  SVC_MOSQUITTO_ADDR: 192.0.2.10
+  TZ: UTC
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: cluster-secrets
+  namespace: flux-system
+stringData:
+  SECRET_DOMAIN: example.com
+  SECRET_OG_DOMAIN: example.org
+  SECRET_DNS_SERVER: 192.0.2.1
+  SECRET_DNS_SERVER2: 192.0.2.2
+  SECRET_NFS_SERVER: 192.0.2.3
+  SVC_MOSQUITTO_ADDR: 192.0.2.10
+  TZ: UTC
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: cluster-secrets
+  namespace: home
+stringData:
+  SECRET_DOMAIN: example.com
+  SECRET_OG_DOMAIN: example.org
+  SECRET_DNS_SERVER: 192.0.2.1
+  SECRET_DNS_SERVER2: 192.0.2.2
+  SECRET_NFS_SERVER: 192.0.2.3
+  SVC_MOSQUITTO_ADDR: 192.0.2.10
+  TZ: UTC
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: cluster-secrets
+  namespace: kube-system
+stringData:
+  SECRET_DOMAIN: example.com
+  SECRET_OG_DOMAIN: example.org
+  SECRET_DNS_SERVER: 192.0.2.1
+  SECRET_DNS_SERVER2: 192.0.2.2
+  SECRET_NFS_SERVER: 192.0.2.3
+  SVC_MOSQUITTO_ADDR: 192.0.2.10
+  TZ: UTC
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: cluster-secrets
+  namespace: media
+stringData:
+  SECRET_DOMAIN: example.com
+  SECRET_OG_DOMAIN: example.org
+  SECRET_DNS_SERVER: 192.0.2.1
+  SECRET_DNS_SERVER2: 192.0.2.2
+  SECRET_NFS_SERVER: 192.0.2.3
+  SVC_MOSQUITTO_ADDR: 192.0.2.10
+  TZ: UTC
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: cluster-secrets
+  namespace: monitoring
+stringData:
+  SECRET_DOMAIN: example.com
+  SECRET_OG_DOMAIN: example.org
+  SECRET_DNS_SERVER: 192.0.2.1
+  SECRET_DNS_SERVER2: 192.0.2.2
+  SECRET_NFS_SERVER: 192.0.2.3
+  SVC_MOSQUITTO_ADDR: 192.0.2.10
+  TZ: UTC
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: cluster-secrets
+  namespace: network
+stringData:
+  SECRET_DOMAIN: example.com
+  SECRET_OG_DOMAIN: example.org
+  SECRET_DNS_SERVER: 192.0.2.1
+  SECRET_DNS_SERVER2: 192.0.2.2
+  SECRET_NFS_SERVER: 192.0.2.3
+  SVC_MOSQUITTO_ADDR: 192.0.2.10
+  TZ: UTC
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: cluster-secrets
+  namespace: rook-ceph
+stringData:
+  SECRET_DOMAIN: example.com
+  SECRET_OG_DOMAIN: example.org
+  SECRET_DNS_SERVER: 192.0.2.1
+  SECRET_DNS_SERVER2: 192.0.2.2
+  SECRET_NFS_SERVER: 192.0.2.3
+  SVC_MOSQUITTO_ADDR: 192.0.2.10
+  TZ: UTC
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: cluster-secrets
+  namespace: security
+stringData:
+  SECRET_DOMAIN: example.com
+  SECRET_OG_DOMAIN: example.org
+  SECRET_DNS_SERVER: 192.0.2.1
+  SECRET_DNS_SERVER2: 192.0.2.2
+  SECRET_NFS_SERVER: 192.0.2.3
+  SVC_MOSQUITTO_ADDR: 192.0.2.10
+  TZ: UTC
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: cluster-secrets
+  namespace: storage
+stringData:
+  SECRET_DOMAIN: example.com
+  SECRET_OG_DOMAIN: example.org
+  SECRET_DNS_SERVER: 192.0.2.1
+  SECRET_DNS_SERVER2: 192.0.2.2
+  SECRET_NFS_SERVER: 192.0.2.3
+  SVC_MOSQUITTO_ADDR: 192.0.2.10
+  TZ: UTC
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: cluster-secrets
+  namespace: three14
+stringData:
+  SECRET_DOMAIN: example.com
+  SECRET_OG_DOMAIN: example.org
+  SECRET_DNS_SERVER: 192.0.2.1
+  SECRET_DNS_SERVER2: 192.0.2.2
+  SECRET_NFS_SERVER: 192.0.2.3
+  SVC_MOSQUITTO_ADDR: 192.0.2.10
+  TZ: UTC
