@@ -19,6 +19,12 @@ spec:
       enabled: true
     cephClusterSpec:
       skipUpgradeChecks: true
+      security:
+        cephx:
+          daemon:
+            keyType: aes256k
+            keyRotationPolicy: KeyGeneration
+            keyGeneration: 2
       cephConfig:
         global:
           bdev_enable_discard: "true" # quote
