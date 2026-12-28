@@ -5,9 +5,12 @@ metadata:
   name: grafana
 spec:
   interval: 30m
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: grafana
+    spec:
+      url: oci://ghcr.io/grafana-community/helm-charts/grafana
+      ref:
+        tag: 15.7.0
   maxHistory: 2
   install:
     remediation:

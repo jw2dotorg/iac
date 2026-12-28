@@ -5,5 +5,4 @@ resources:
   - ./clusterissuer.yaml
   - ./clusterissuer-bitwarden.yaml
   - ./helmrelease.yaml
-  - ./ocirepository.yaml
   - ./externalsecret.yaml

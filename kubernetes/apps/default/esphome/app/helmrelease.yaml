@@ -5,9 +5,12 @@ metadata:
   name: &app esphome
 spec:
   interval: 30m
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: esphome
+    spec:
+      url: oci://ghcr.io/bjw-s-labs/helm/app-template
+      ref:
+        tag: 5.5.1
   maxHistory: 2
   install:
     createNamespace: true

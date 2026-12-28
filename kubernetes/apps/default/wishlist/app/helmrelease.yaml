@@ -6,9 +6,12 @@ metadata:
   name: &app wishlist
 spec:
   interval: 30m
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: wishlist
+    spec:
+      url: oci://ghcr.io/bjw-s-labs/helm/app-template
+      ref:
+        tag: 5.5.1
   values:
     defaultPodOptions:
       securityContext:

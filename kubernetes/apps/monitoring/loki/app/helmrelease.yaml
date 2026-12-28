@@ -5,9 +5,12 @@ metadata:
   name: loki
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: loki
+    spec:
+      url: oci://ghcr.io/grafana/helm-charts/loki
+      ref:
+        tag: 7.8.0
   maxHistory: 3
   install:
     createNamespace: true

@@ -5,9 +5,12 @@ kind: HelmRelease
 metadata:
   name: &app opnsense-exporter
 spec:
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: *app
+    spec:
+      url: oci://ghcr.io/bjw-s-labs/helm/app-template
+      ref:
+        tag: 5.5.1
   interval: 1h
   values:
     controllers:

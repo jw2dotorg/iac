@@ -5,9 +5,12 @@ metadata:
   name: &app radarr
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: *app
+    spec:
+      url: oci://ghcr.io/bjw-s-labs/helm/app-template
+      ref:
+        tag: 5.5.1
   values:
     controllers:
       radarr:
