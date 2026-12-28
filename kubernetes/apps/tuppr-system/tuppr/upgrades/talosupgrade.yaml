@@ -7,7 +7,7 @@ spec:
   talos:
     # Step sequentially:
     # v1.13.6 -> v1.13.14 -> v1.14.9 -> v1.15.0
-    version: v1.14.9
+    version: v1.15.0
   healthChecks:
     - apiVersion: ceph.rook.io/v1
       kind: CephCluster
