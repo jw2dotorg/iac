@@ -36,8 +36,8 @@ spec:
               - |
                 mkdir -p /gantry/plugins /gantry/themes
                 rm -rf /gantry/plugins/gantry5 /gantry/themes/g5_helium
-                curl -fsSL "https://github.com/gantry/gantry5/releases/download/${GANTRY_VERSION}/grav-pkg_gantry5_v${GANTRY_VERSION}.zip" -o /tmp/gantry5.zip
-                curl -fsSL "https://github.com/gantry/gantry5/releases/download/${GANTRY_VERSION}/grav-tpl_g5_helium_v${GANTRY_VERSION}.zip" -o /tmp/g5_helium.zip
+                curl -fsSL "https://github.com/gantry/gantry5/releases/download/$${GANTRY_VERSION}/grav-pkg_gantry5_v$${GANTRY_VERSION}.zip" -o /tmp/gantry5.zip
+                curl -fsSL "https://github.com/gantry/gantry5/releases/download/$${GANTRY_VERSION}/grav-tpl_g5_helium_v$${GANTRY_VERSION}.zip" -o /tmp/g5_helium.zip
                 unzip -qo /tmp/gantry5.zip -d /gantry/plugins
                 unzip -qo /tmp/g5_helium.zip -d /gantry/themes
                 rm -f /tmp/gantry5.zip /tmp/g5_helium.zip
