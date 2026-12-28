@@ -6,4 +6,4 @@ resources:
   - ./clusterissuer-bitwarden.yaml
   - ./helmrelease.yaml
   - ./ocirepository.yaml
-  - ./secret.sops.yaml
+  - ./externalsecret.yaml
