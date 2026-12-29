@@ -42,7 +42,54 @@ spec:
           parentRefs:
             - name: envoy-internal
               namespace: network
-      # TODO -services and other config
+      config:
+        global:
+          resolve_timeout: 5m
+        route:
+          group_by: ["alertname", "namespace"]
+          group_wait: 30s
+          group_interval: 5m
+          repeat_interval: 12h
+          receiver: ntfy
+          routes:
+            - receiver: "null"
+              matchers:
+                - alertname =~ "Watchdog|InfoInhibitor"
+            - receiver: ntfy
+              matchers:
+                - severity = critical
+              repeat_interval: 4h
+            - receiver: ntfy
+              matchers:
+                - severity = warning
+              repeat_interval: 12h
+        receivers:
+          - name: "null"
+          - name: ntfy
+            webhook_configs:
+              - url: http://ntfy-bridge.flux-system.svc.cluster.local:8080/alertmanager
+                send_resolved: true
+        inhibit_rules:
+          - source_matchers:
+              - severity = critical
+            target_matchers:
+              - severity =~ "warning|info"
+            equal:
+              - namespace
+              - alertname
+          - source_matchers:
+              - severity = warning
+            target_matchers:
+              - severity = info
+            equal:
+              - namespace
+              - alertname
+          - source_matchers:
+              - alertname = InfoInhibitor
+            target_matchers:
+              - severity = info
+            equal:
+              - namespace
       resources:
         requests:
           cpu: 50m
