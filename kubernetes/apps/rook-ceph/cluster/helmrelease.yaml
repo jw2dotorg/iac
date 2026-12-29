@@ -109,7 +109,7 @@ spec:
         annotations:
           gethomepage.dev/enabled: "true"
           gethomepage.dev/name: Rook
-          gethomepage.dev/description: Ceph storage dashboard
+          gethomepage.dev/description: "Ceph dashboard · S3: s3-ceph.${SECRET_DOMAIN}"
           gethomepage.dev/group: Storage
           gethomepage.dev/icon: ceph.png
         host:

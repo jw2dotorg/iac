@@ -60,7 +60,7 @@ spec:
         annotations:
           gethomepage.dev/enabled: "true"
           gethomepage.dev/name: Garage
-          gethomepage.dev/description: Garage S3 web UI
+          gethomepage.dev/description: "Garage web UI · S3: s3.${SECRET_DOMAIN}"
           gethomepage.dev/group: Storage
           gethomepage.dev/icon: garage.png
         hostnames:
