@@ -90,18 +90,15 @@ spec:
 
     kubeControllerManager:
       enabled: true
-      endpoints: &controlplane
-        - 172.16.0.103
-        - 172.16.0.120
-        - 172.16.0.121
 
     kubeEtcd:
       enabled: true
-      endpoints: *controlplane
+      service:
+        selector:
+          component: kube-apiserver
 
     kubeScheduler:
       enabled: true
-      endpoints: *controlplane
 
     kubeProxy:
       enabled: false # Disabled due to eBPF
