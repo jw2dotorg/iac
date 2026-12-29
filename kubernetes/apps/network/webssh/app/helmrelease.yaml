@@ -107,7 +107,7 @@ spec:
           gethomepage.dev/name: WebSSH
           gethomepage.dev/description: Browser SSH client
           gethomepage.dev/group: Infrastructure
-          gethomepage.dev/icon: ssh.png
+          gethomepage.dev/icon: sh-webssh.svg
         hostnames:
           - "webssh.${SECRET_DOMAIN}"
         parentRefs:
