@@ -67,13 +67,21 @@ spec:
             type: local
             local:
               directory: /rules
-          rule_path: /rules/fake
+          rule_path: /var/loki/rules-temp
     singleBinary:
       replicas: 1
       persistence:
         enabled: true
         storageClass: ceph-block
         size: 50Gi
+      extraVolumes:
+        - name: loki-rules
+          configMap:
+            name: loki-rules
+      extraVolumeMounts:
+        - name: loki-rules
+          mountPath: /rules/fake
+          readOnly: true
 
     backend:
       replicas: 0

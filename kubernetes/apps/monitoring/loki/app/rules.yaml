@@ -1,0 +1,53 @@
+groups:
+  - name: rook-ceph-logs
+    interval: 1m
+    rules:
+      - alert: CephXSecretMissing
+        expr: |
+          sum by (pod) (count_over_time({namespace="rook-ceph"} |~ "verify_authorizer|could not find secret_id" [5m])) > 0
+        for: 2m
+        labels:
+          severity: critical
+          namespace: rook-ceph
+        annotations:
+          summary: "CephX service secret lookup failing on {{ $labels.pod }}"
+          description: "{{ $labels.pod }} logged {{ $value }} verify_authorizer / missing secret_id errors in the last 5m."
+
+  - name: database-logs
+    interval: 1m
+    rules:
+      - alert: PostgresReadinessOrTimeout
+        expr: |
+          sum by (pod) (count_over_time({namespace="database"} |~ "readiness probe failing|no response|context deadline exceeded" [5m])) > 3
+        for: 2m
+        labels:
+          severity: warning
+          namespace: database
+        annotations:
+          summary: "Database readiness/timeout errors on {{ $labels.pod }}"
+          description: "{{ $labels.pod }} logged {{ $value }} readiness or timeout errors in the last 5m."
+
+  - name: kubernetes-events-logs
+    interval: 1m
+    rules:
+      - alert: KubernetesFailedMountSpike
+        expr: |
+          sum(count_over_time({job=~".*event.*"} |= "type=Warning" |= "reason=FailedMount" [10m])) > 5
+        for: 5m
+        labels:
+          severity: warning
+          namespace: kube-system
+        annotations:
+          summary: "Elevated FailedMount warning events"
+          description: "Cluster emitted {{ $value }} FailedMount warning events in the last 10m."
+
+      - alert: KubernetesBackOffSpike
+        expr: |
+          sum(count_over_time({job=~".*event.*"} |= "type=Warning" |= "reason=BackOff" [10m])) > 5
+        for: 5m
+        labels:
+          severity: warning
+          namespace: kube-system
+        annotations:
+          summary: "Elevated BackOff warning events"
+          description: "Cluster emitted {{ $value }} BackOff warning events in the last 10m."
