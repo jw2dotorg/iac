@@ -21,6 +21,8 @@ spec:
       skipUpgradeChecks: true
       security:
         cephx:
+          allowedCiphers:
+            - aes256k
           daemon:
             keyType: aes256k
             keyRotationPolicy: KeyGeneration
