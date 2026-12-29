@@ -229,6 +229,27 @@
       ],
       "title": "Top 10 Namespaces by Log Volume (15m count)",
       "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "loki", "uid": "loki" },
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 28 },
+      "id": 11,
+      "targets": [
+        {
+          "datasource": { "type": "loki", "uid": "loki" },
+          "expr": "sum by (node) (count_over_time({job=\"talos/kernel\"} |~ \"libceph: auth protocol 'cephx'.*failed\" [5m]))",
+          "legendFormat": "cephx {{node}}",
+          "refId": "A"
+        },
+        {
+          "datasource": { "type": "loki", "uid": "loki" },
+          "expr": "sum by (node) (count_over_time({job=\"talos/kernel\"} |~ \"blocked for more than\" [5m]))",
+          "legendFormat": "blocked {{node}}",
+          "refId": "B"
+        }
+      ],
+      "title": "Talos Kernel libceph Auth / Blocked Tasks (5m count)",
+      "type": "timeseries"
     }
   ],
   "refresh": "30s",

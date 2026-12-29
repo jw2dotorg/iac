@@ -51,3 +51,28 @@ groups:
         annotations:
           summary: "Elevated BackOff warning events"
           description: "Cluster emitted {{ $value }} BackOff warning events in the last 10m."
+
+  - name: talos-kernel-logs
+    interval: 1m
+    rules:
+      - alert: LibcephAuthFailed
+        expr: |
+          sum by (node) (count_over_time({job="talos/kernel"} |~ "libceph: auth protocol 'cephx'.*failed" [5m])) > 0
+        for: 2m
+        labels:
+          severity: critical
+          namespace: talos-system
+        annotations:
+          summary: "libceph CephX auth failure on {{ $labels.node }}"
+          description: "Node {{ $labels.node }} logged {{ $value }} libceph CephX auth failures in the last 5m."
+
+      - alert: KernelTaskBlocked
+        expr: |
+          sum by (node) (count_over_time({job="talos/kernel"} |~ "blocked for more than" [5m])) > 0
+        for: 1m
+        labels:
+          severity: warning
+          namespace: talos-system
+        annotations:
+          summary: "Kernel task blocked (D-state) on {{ $labels.node }}"
+          description: "Node {{ $labels.node }} logged {{ $value }} blocked-task kernel warnings in the last 5m."
