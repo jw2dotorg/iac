@@ -4,3 +4,12 @@ kind: Kustomization
 resources:
   - ./externalsecret.yaml
   - ./helmrelease.yaml
+configMapGenerator:
+  - name: cluster-alerts-dashboard
+    options:
+      labels:
+        grafana_dashboard: "1"
+    files:
+      - cluster-alerts.json=./dashboards/cluster-alerts.json
+generatorOptions:
+  disableNameSuffixHash: true
