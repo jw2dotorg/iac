@@ -5,10 +5,6 @@
     cpu: true
     memory: true
     expanded: true
-- search:
-    provider: custom
-    url: https://www.google.com/search?q=
-    target: _blank
 - kubernetes:
     cluster:
       cpu: true
