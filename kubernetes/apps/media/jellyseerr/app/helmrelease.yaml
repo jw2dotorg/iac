@@ -65,6 +65,12 @@ spec:
             port: *port
     route:
       app:
+        annotations:
+          gethomepage.dev/enabled: "true"
+          gethomepage.dev/name: Jellyseerr
+          gethomepage.dev/description: Media requests
+          gethomepage.dev/group: Entertainment
+          gethomepage.dev/icon: jellyseerr.png
         hostnames:
           - "{{ .Release.Name }}.${SECRET_OG_DOMAIN}"
         parentRefs:

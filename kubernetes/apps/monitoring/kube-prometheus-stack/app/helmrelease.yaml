@@ -31,6 +31,12 @@ spec:
       route:
         main:
           enabled: true
+          annotations:
+            gethomepage.dev/enabled: "true"
+            gethomepage.dev/name: Alertmanager
+            gethomepage.dev/description: Alert routing and silencing
+            gethomepage.dev/group: Observability
+            gethomepage.dev/icon: alertmanager.png
           hostnames:
             - alertmanager.${SECRET_OG_DOMAIN}
           parentRefs:
@@ -104,6 +110,14 @@ spec:
       route:
         main:
           enabled: true
+          annotations:
+            gethomepage.dev/enabled: "true"
+            gethomepage.dev/name: Prometheus
+            gethomepage.dev/description: Metrics scrape service
+            gethomepage.dev/group: Observability
+            gethomepage.dev/icon: prometheus.png
+            gethomepage.dev/widget.type: prometheus
+            gethomepage.dev/widget.url: http://kube-prometheus-stack-prometheus.monitoring:9090
           hostnames:
             - prometheus.${SECRET_OG_DOMAIN}
           parentRefs:

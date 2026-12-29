@@ -58,6 +58,12 @@ spec:
 
     route:
       app:
+        annotations:
+          gethomepage.dev/enabled: "true"
+          gethomepage.dev/name: SilverBullet
+          gethomepage.dev/description: Markdown knowledge base
+          gethomepage.dev/group: Home
+          gethomepage.dev/icon: silverbullet.png
         hostnames:
           - notes.${SECRET_OG_DOMAIN}
         parentRefs:

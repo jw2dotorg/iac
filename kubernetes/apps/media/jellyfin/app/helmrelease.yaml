@@ -74,6 +74,12 @@ spec:
 
     route:
       app:
+        annotations:
+          gethomepage.dev/enabled: "true"
+          gethomepage.dev/name: Jellyfin
+          gethomepage.dev/description: Media streaming
+          gethomepage.dev/group: Entertainment
+          gethomepage.dev/icon: jellyfin.png
         hostnames:
           - "{{ .Release.Name }}.${SECRET_OG_DOMAIN}"
         parentRefs:

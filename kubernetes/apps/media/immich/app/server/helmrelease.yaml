@@ -78,6 +78,12 @@ spec:
 
     route:
       app:
+        annotations:
+          gethomepage.dev/enabled: "true"
+          gethomepage.dev/name: Immich
+          gethomepage.dev/description: Photo and video library
+          gethomepage.dev/group: Entertainment
+          gethomepage.dev/icon: immich.png
         hostnames:
           - "images.${SECRET_OG_DOMAIN}"
         parentRefs:

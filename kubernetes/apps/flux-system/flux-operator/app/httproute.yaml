@@ -4,6 +4,12 @@ apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
   name: flux-operator
+  annotations:
+    gethomepage.dev/enabled: "true"
+    gethomepage.dev/name: Flux
+    gethomepage.dev/description: GitOps operator UI
+    gethomepage.dev/group: Infrastructure
+    gethomepage.dev/icon: flux.png
 spec:
   parentRefs:
     - name: envoy-internal

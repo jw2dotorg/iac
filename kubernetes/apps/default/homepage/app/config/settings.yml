@@ -1,6 +1,6 @@
 ---
 title: Dashboard
-favicon: https://github.com/walkxcode/dashboard-icons/blob/main/png/heimdall.png
+favicon: https://raw.githubusercontent.com/walkxcode/dashboard-icons/main/png/heimdall.png
 useEqualHeights: true
 statusStyle: dot
 theme: dark
@@ -12,35 +12,39 @@ quicklaunch:
   showSearchSuggestions: true
   hideVisitURL: true
 layout:
-  Infrastructure:
-    style: row
-    columns: 4
-    icon: mdi-server
   Events:
     style: row
     columns: 2
     header: false
-  Observability:
-    style: row
-    columns: 3
-    icon: mdi-chart-line
-  Entertainment:
+  Infrastructure:
     style: row
     columns: 4
-    icon: mdi-movie
+    icon: mdi-server
+  Observability:
+    style: row
+    columns: 4
+    icon: mdi-chart-line
   Downloads:
     style: row
     columns: 4
     icon: mdi-download-circle
+  Entertainment:
+    style: row
+    columns: 4
+    icon: mdi-movie
   Home:
-    style: column
-    columns: 2
+    style: row
+    columns: 4
     icon: mdi-home
   Home Automation:
-    style: column
-    columns: 2
+    style: row
+    columns: 4
     icon: mdi-home-automation
   Storage:
-    style: column
-    columns: 2
-    icon: mdi-cloud-upload
+    style: row
+    columns: 4
+    icon: mdi-harddisk
+  Development:
+    style: row
+    columns: 4
+    icon: mdi-code-braces

@@ -28,7 +28,7 @@ spec:
             env:
               TZ: ${TZ}
               HOMEPAGE_ALLOWED_HOSTS: &host "{{ .Release.Name }}.${SECRET_DOMAIN}"
-              LOG_LEVEL: debug
+              LOG_LEVEL: info
             envFrom:
               - secretRef:
                   name: homepage

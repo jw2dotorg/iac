@@ -57,6 +57,12 @@ spec:
             port: &port 3909
     route:
       app:
+        annotations:
+          gethomepage.dev/enabled: "true"
+          gethomepage.dev/name: Garage
+          gethomepage.dev/description: Garage S3 web UI
+          gethomepage.dev/group: Storage
+          gethomepage.dev/icon: garage.png
         hostnames:
           - "garage.${SECRET_DOMAIN}"
         parentRefs:

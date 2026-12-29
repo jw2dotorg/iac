@@ -78,7 +78,7 @@ spec:
           gethomepage.dev/enabled: "true"
           gethomepage.dev/icon: zigbee2mqtt.png
           gethomepage.dev/name: Zigbee
-          gethomepage.dev/group: Automation
+          gethomepage.dev/group: Home Automation
         parentRefs:
           - name: envoy-internal
             namespace: network

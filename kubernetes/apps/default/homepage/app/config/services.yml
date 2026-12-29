@@ -1,5 +1,9 @@
 #prettier-ignore
 ---
+# Hybrid layout:
+#   - HTTPRoute-backed cluster apps are auto-discovered via `gethomepage.dev/*` annotations
+#     on each app's HTTPRoute (enabled by `gateway: true` in kubernetes.yml).
+#   - Only non-HTTPRoute items (TLSRoute, external services, cross-app widgets) live here.
 - Events:
     - Agenda:
         widget:
@@ -14,95 +18,80 @@
               service_group: Downloads
               service_name: Radarr
 - Infrastructure:
+    - OPNsense:
+        href: "{{HOMEPAGE_VAR_OPNSENSE_URL}}"
+        icon: opnsense.png
+        description: Firewall and routing
+        widget:
+          type: opnsense
+          url: "{{HOMEPAGE_VAR_OPNSENSE_URL}}"
+          username: "{{HOMEPAGE_VAR_OPNSENSE_KEY}}"
+          password: "{{HOMEPAGE_VAR_OPNSENSE_SECRET}}"
+    - Omada:
+        href: https://omada.${SECRET_DOMAIN}:8443/
+        icon: omada.png
+        description: TP-Link Omada controller (TLSRoute)
+        widget:
+          type: omada
+          url: https://omada-controller-app.network.svc.cluster.local:8043
+          username: "{{HOMEPAGE_VAR_OMADA_USER}}"
+          password: "{{HOMEPAGE_VAR_OMADA_PASS}}"
+          site: "{{HOMEPAGE_VAR_OMADA_SITE}}"
+    - Proxmox:
+        href: https://prox.${SECRET_OG_DOMAIN}:8006/
+        icon: proxmox.png
+        description: Proxmox VE hypervisor
+        # Create a PVEAuditor API token in Proxmox and add HOMEPAGE_VAR_PROXMOX_{TOKEN,SECRET} to externalsecret.yaml, then uncomment:
+        # widget:
+        #   type: proxmox
+        #   url: https://prox.${SECRET_OG_DOMAIN}:8006
+        #   username: "{{HOMEPAGE_VAR_PROXMOX_TOKEN}}" # e.g. api@pam!homepage
+        #   password: "{{HOMEPAGE_VAR_PROXMOX_SECRET}}"
+    - Uptime Kuma:
+        href: http://uptimekuma.${SECRET_OG_DOMAIN}:3001/status/all
+        icon: uptime-kuma.png
+        description: Service status monitor
+        widget:
+          type: uptimekuma
+          url: http://uptimekuma.${SECRET_OG_DOMAIN}:3001
+          slug: all
     - Cloudflared:
         href: https://dash.cloudflare.com/
         icon: cloudflare-zero-trust.png
         description: Cloudflared Tunnel Status
-        widget:
-          type: cloudflared
-          accountid: {{HOMEPAGE_VAR_CLOUDFLARED_ACCOUNTID}}
-          tunnelid: {{HOMEPAGE_VAR_CLOUDFLARED_TUNNELID}}
-          key: {{HOMEPAGE_VAR_CLOUDFLARED_API_TOKEN}}
-          fields: ["status"]
+        # Add HOMEPAGE_VAR_CLOUDFLARED_{ACCOUNTID,TUNNELID,API_TOKEN} to externalsecret.yaml, then uncomment:
+        # widget:
+        #   type: cloudflared
+        #   accountid: "{{HOMEPAGE_VAR_CLOUDFLARED_ACCOUNTID}}"
+        #   tunnelid: "{{HOMEPAGE_VAR_CLOUDFLARED_TUNNELID}}"
+        #   key: "{{HOMEPAGE_VAR_CLOUDFLARED_API_TOKEN}}"
+        #   fields: ["status"]
     - Healthchecks:
         href: https://dashboard.uptimerobot.com/monitors#mainDashboard
+        icon: uptimerobot.png
         description: Uptime Robot Dashboard
         widget:
           type: uptimerobot
           url: https://api.uptimerobot.com
-          key: {{HOMEPAGE_VAR_UPTIMEROBOT_TOKEN}}
-- Downloads:
-    - Sonarr:
-        href: https://sonarr.${SECRET_DOMAIN}
-        icon: sonarr.png
-        description: HD TV automation
-        widget:
-          type: sonarr
-          url: http://sonarr.media
-          key: {{HOMEPAGE_VAR_SONARR_TOKEN}}
-    - Radarr:
-        href: https://radarr.${SECRET_DOMAIN}
-        icon: radarr.png
-        description: HD movie automation
-        widget:
-          type: radarr
-          url: http://radarr.media
-          key: {{HOMEPAGE_VAR_RADARR_TOKEN}}
-    - SABnzbd:
-        href: https://sab.${SECRET_DOMAIN}
-        icon: sabnzbd.png
-        description: Usenet downloader
-        widget:
-          type: sabnzbd
-          url: http://sabnzbd.media:80
-          key: {{HOMEPAGE_VAR_SABNZBD_TOKEN}}
-- Entertainment:
-    - Jellyfin:
-        href: https://jellyfin.${SECRET_DOMAIN}
-        icon: jellyfin.png
-        description: Jellyfin streaming
-- Observability:
-    - Grafana:
-        href: https://grafana.${SECRET_DOMAIN}
-        icon: grafana.png
-        description: Dashboards and metrics
-        widget:
-          type: grafana
-          url: http://grafana.observability
-          username: {{HOMEPAGE_VAR_GRAFANA_USERNAME}}
-          password: {{HOMEPAGE_VAR_GRAFANA_PASSWORD}}
-    - Prometheus:
-        href: https://prometheus.${SECRET_DOMAIN}
-        icon: prometheus.png
-        description: Metrics scrape service
-        widget:
-          type: prometheus
-          url: http://kube-prometheus-stack-prometheus.observability:9090
-- Home:
-    - Paperless:
-        href: https://paperless.${SECRET_DOMAIN}
-        icon: paperless-ngx.png
-        description: Document management
-- Storage:
-    - Kopia:
-        href: https://kopia.${SECRET_DOMAIN}
-        icon: kopia.png
-        description: Backup repository (NFS)
-        widget:
-          type: kopia
-          url: http://kopia.storage
-          username: kopia
-          password: {{HOMEPAGE_VAR_KOPIA_PASSWORD}}
-    - Rook:
-        href: https://rook.${SECRET_DOMAIN}
-        icon: ceph.png
-        description: Ceph storage dashboard
-- Home Automation:
-    - Home-Assistant:
-        href: https://hass.${SECRET_DOMAIN}
-        icon: home-assistant.png
-        description: Home automation software
-        widget:
-          type: homeassistant
-          url: https://hass.${SECRET_DOMAIN}
-          key: {{HOMEPAGE_VAR_HASS_TOKEN}}
+          key: "{{HOMEPAGE_VAR_UPTIMEROBOT_TOKEN}}"
+    - UniFi Controller:
+        href: https://unifi.${SECRET_OG_DOMAIN}:11443/
+        icon: unifi.png
+        description: UniFi Network Controller
+        # Add HOMEPAGE_VAR_UNIFI_{USERNAME,PASSWORD} (or API key) to externalsecret.yaml, then uncomment:
+        # widget:
+        #   type: unifi
+        #   url: https://unifi.${SECRET_OG_DOMAIN}:11443
+        #   site: Default
+        #   username: "{{HOMEPAGE_VAR_UNIFI_USERNAME}}"
+        #   password: "{{HOMEPAGE_VAR_UNIFI_PASSWORD}}"
+# Not currently resolvable/deployed in cluster — uncomment and add HOMEPAGE_VAR_HASS_TOKEN when ready:
+# - Home Automation:
+#     - Home-Assistant:
+#         href: https://hass.${SECRET_DOMAIN}
+#         icon: home-assistant.png
+#         description: Home automation software
+#         widget:
+#           type: homeassistant
+#           url: https://hass.${SECRET_DOMAIN}
+#           key: "{{HOMEPAGE_VAR_HASS_TOKEN}}"
