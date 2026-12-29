@@ -29,7 +29,7 @@ spec:
             keyType: aes256k
             keyRotationPolicy: KeyGeneration
             keyGeneration: 2
-            keepPriorKeyCountMax: 1
+            keepPriorKeyCountMax: 0
           rbdMirrorPeer:
             keyType: aes256k
             keyRotationPolicy: KeyGeneration
