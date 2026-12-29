@@ -137,6 +137,34 @@ loki.write "default" {
   }
 }
 
+// Tail Talos host kernel logs from /var/log/kernel.log (requires alloy.mounts.varlog: true).
+local.file_match "talos_kernel_logs" {
+  path_targets = [
+    {
+      __path__ = "/var/log/kernel.log",
+    },
+  ]
+}
+
+loki.source.file "talos_kernel_logs" {
+  targets       = local.file_match.talos_kernel_logs.targets
+  tail_from_end = true
+  forward_to    = [loki.process.talos_kernel_logs.receiver]
+}
+
+loki.process "talos_kernel_logs" {
+  stage.static_labels {
+    values = {
+      cluster   = "main",
+      job       = "talos/kernel",
+      namespace = "talos-system",
+      node      = sys.env("NODE_NAME"),
+    }
+  }
+
+  forward_to = [loki.write.default.receiver]
+}
+
 prometheus.remote_write "default" {
   endpoint {
     url = "http://prometheus-operated.monitoring.svc.cluster.local:9090/api/v1/write"

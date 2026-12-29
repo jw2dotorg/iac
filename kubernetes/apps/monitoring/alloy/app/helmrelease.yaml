@@ -27,6 +27,13 @@ spec:
         create: false
         name: *app
         key: config.alloy
+      mounts:
+        varlog: true
+      extraEnv:
+        - name: NODE_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: spec.nodeName
     controller:
       podAnnotations:
         configmap.reloader.stakater.com/reload: *app
