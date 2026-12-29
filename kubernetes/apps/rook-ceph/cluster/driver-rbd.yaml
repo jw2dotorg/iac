@@ -1,80 +1,82 @@
 ---
-apiVersion: csi.ceph.io/v1alpha1
+apiVersion: csi.ceph.io/v1
 kind: Driver
 metadata:
   name: rook-ceph.rbd.csi.ceph.com
   namespace: rook-ceph
 spec:
-  attachRequired: true
-  fsGroupPolicy: File
-  driver: rook-ceph.rbd.csi.ceph.com
-  clusterId: rook-ceph
+  cephFsClientType: kernel
   clusterName: rook-ceph
+  controllerPlugin:
+    affinity:
+      nodeAffinity: {}
+    imagePullPolicy: ""
+    priorityClassName: system-node-critical
+    replicas: 2
+    resources:
+      attacher:
+        limits:
+          memory: 256Mi
+        requests:
+          cpu: 10m
+          memory: 48Mi
+      omapGenerator:
+        limits:
+          memory: 1Gi
+        requests:
+          cpu: 10m
+          memory: 64Mi
+      plugin:
+        limits:
+          memory: 1Gi
+        requests:
+          cpu: 10m
+          memory: 96Mi
+      provisioner:
+        limits:
+          memory: 256Mi
+        requests:
+          cpu: 10m
+          memory: 48Mi
+      resizer:
+        limits:
+          memory: 256Mi
+        requests:
+          cpu: 10m
+          memory: 48Mi
+      snapshotter:
+        limits:
+          memory: 256Mi
+        requests:
+          cpu: 10m
+          memory: 48Mi
+  deployCsiAddons: false
   enableMetadata: false
+  fsGroupPolicy: File
+  generateOMapInfo: false
+  imageSet:
+    name: rook-csi-operator-image-set-configmap
   log:
-    level: 5
-  resources:
-    plugin:
-      - name: driver-registrar
-        resource:
-          requests:
-            memory: 128Mi
-            cpu: 50m
-          limits:
-            memory: 256Mi
-      - name: csi-rbdplugin
-        resource:
-          requests:
-            memory: 512Mi
-            cpu: 250m
-          limits:
-            memory: 1Gi
-      - name: liveness-prometheus
-        resource:
-          requests:
-            memory: 128Mi
-            cpu: 50m
-          limits:
-            memory: 256Mi
-    provisioner:
-      - name: csi-provisioner
-        resource:
-          requests:
-            memory: 128Mi
-            cpu: 100m
-          limits:
-            memory: 256Mi
-      - name: csi-resizer
-        resource:
-          requests:
-            memory: 128Mi
-            cpu: 100m
-          limits:
-            memory: 256Mi
-      - name: csi-attacher
-        resource:
-          requests:
-            memory: 128Mi
-            cpu: 100m
-          limits:
-            memory: 256Mi
-      - name: csi-snapshotter
-        resource:
-          requests:
-            memory: 128Mi
-            cpu: 100m
-          limits:
-            memory: 256Mi
-      - name: csi-rbdplugin
-        resource:
-          requests:
-            memory: 512Mi
-          limits:
-            memory: 1Gi
-      - name: liveness-prometheus
-        resource:
-          requests:
-            memory: 128Mi
-            cpu: 50m
-          limits:
-            memory: 256Mi
+    verbosity: 5
+  nodePlugin:
+    affinity:
+      nodeAffinity: {}
+    enableSeLinuxHostMount: false
+    imagePullPolicy: ""
+    kubeletDirPath: /var/lib/kubelet
+    priorityClassName: system-cluster-critical
+    resources:
+      plugin:
+        limits:
+          memory: 1Gi
+        requests:
+          cpu: 10m
+          memory: 128Mi
+      registrar:
+        limits:
+          memory: 256Mi
+        requests:
+          cpu: 10m
+          memory: 32Mi
+    updateStrategy:
+      type: RollingUpdate
