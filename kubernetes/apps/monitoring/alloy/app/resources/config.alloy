@@ -94,6 +94,16 @@ loki.source.kubernetes "pod_logs" {
 // loki.process receives log entries from other Loki components, applies one or more processing stages,
 // and forwards the results to the list of receivers in the component's arguments.
 loki.process "pod_logs" {
+  // Drop repetitive Garage HTTP access INFO logs (~99.9% of Garage volume) while keeping WARN/ERROR and lifecycle/GC logs.
+  stage.match {
+    selector = "{namespace=\"storage\", pod=~\"garage-.*\"}"
+
+    stage.drop {
+      expression          = "INFO garage_api_common::generic_server"
+      drop_counter_reason = "garage_http_access_info"
+    }
+  }
+
   stage.static_labels {
       values = {
         cluster = "main",
