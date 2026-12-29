@@ -45,6 +45,12 @@ spec:
             port: 80
     route:
       app:
+        annotations:
+          gethomepage.dev/enabled: "true"
+          gethomepage.dev/name: Smokeping
+          gethomepage.dev/description: Network latency monitor
+          gethomepage.dev/group: Observability
+          gethomepage.dev/icon: smokeping.png
         hostnames:
           - "{{ .Release.Name }}.${SECRET_DOMAIN}"
         parentRefs:

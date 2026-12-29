@@ -88,6 +88,12 @@ spec:
             port: &port 5000
     route:
       app:
+        annotations:
+          gethomepage.dev/enabled: "true"
+          gethomepage.dev/name: Gramps
+          gethomepage.dev/description: Family tree and genealogy
+          gethomepage.dev/group: Entertainment
+          gethomepage.dev/icon: gramps.png
         hostnames:
           - "{{ .Release.Name }}.${SECRET_OG_DOMAIN}"
         parentRefs:

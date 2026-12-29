@@ -39,7 +39,7 @@ spec:
         annotations:
           gethomepage.dev/enabled: "true"
           gethomepage.dev/description: three14
-          gethomepage.dev/group: sites
+          gethomepage.dev/group: Development
           gethomepage.dev/name: three14
           gethomepage.dev/app: three14
         hostnames:

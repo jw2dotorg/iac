@@ -43,6 +43,12 @@ spec:
 
     route:
       app:
+        annotations:
+          gethomepage.dev/enabled: "true"
+          gethomepage.dev/name: Technitium Companion
+          gethomepage.dev/description: DNS cluster sync UI
+          gethomepage.dev/group: Infrastructure
+          gethomepage.dev/icon: technitium.png
         hostnames:
           - "dnsapp.${SECRET_OG_DOMAIN}"
         parentRefs:

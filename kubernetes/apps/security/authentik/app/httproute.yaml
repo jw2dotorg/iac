@@ -4,6 +4,12 @@ apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
   name: authentik
+  annotations:
+    gethomepage.dev/enabled: "true"
+    gethomepage.dev/name: Authentik
+    gethomepage.dev/description: Identity provider (SSO)
+    gethomepage.dev/group: Infrastructure
+    gethomepage.dev/icon: authentik.png
 spec:
   parentRefs:
     - name: envoy-internal

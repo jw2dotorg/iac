@@ -96,6 +96,12 @@ spec:
 
     route:
       app:
+        annotations:
+          gethomepage.dev/enabled: "true"
+          gethomepage.dev/name: ntfy
+          gethomepage.dev/description: Push notifications
+          gethomepage.dev/group: Observability
+          gethomepage.dev/icon: ntfy.png
         hostnames:
           - "{{ .Release.Name }}.${SECRET_DOMAIN}"
           - "{{ .Release.Name }}.${SECRET_OG_DOMAIN}"

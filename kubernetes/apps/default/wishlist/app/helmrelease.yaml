@@ -66,6 +66,12 @@ spec:
             port: &port 80
     route:
       app:
+        annotations:
+          gethomepage.dev/enabled: "true"
+          gethomepage.dev/name: Wishlist
+          gethomepage.dev/description: Gift wishlists
+          gethomepage.dev/group: Home
+          gethomepage.dev/icon: wishlist.png
         hostnames:
           - "{{ .Release.Name }}.${SECRET_OG_DOMAIN}"
           - "{{ .Release.Name }}.${SECRET_DOMAIN}"

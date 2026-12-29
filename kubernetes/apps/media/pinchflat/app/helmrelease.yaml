@@ -78,6 +78,12 @@ spec:
             port: *port
     route:
       app:
+        annotations:
+          gethomepage.dev/enabled: "true"
+          gethomepage.dev/name: Pinchflat
+          gethomepage.dev/description: YouTube archiver
+          gethomepage.dev/group: Downloads
+          gethomepage.dev/icon: pinchflat.png
         hostnames:
           - "{{ .Release.Name }}.${SECRET_OG_DOMAIN}"
         parentRefs:

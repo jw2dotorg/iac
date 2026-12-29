@@ -49,6 +49,12 @@ spec:
             port: &port 3000
     route:
       app:
+        annotations:
+          gethomepage.dev/enabled: "true"
+          gethomepage.dev/name: OpenSpeedTest
+          gethomepage.dev/description: LAN speed test
+          gethomepage.dev/group: Home
+          gethomepage.dev/icon: openspeedtest.png
         hostnames:
           - "{{ .Release.Name }}.${SECRET_OG_DOMAIN}"
         parentRefs:
