@@ -83,7 +83,7 @@ spec:
           gethomepage.dev/icon: sabnzbd.png
           gethomepage.dev/widget.type: sabnzbd
           gethomepage.dev/widget.url: http://sabnzbd.media:80
-          gethomepage.dev/widget.key: "{{HOMEPAGE_VAR_SABNZBD_TOKEN}}"
+          gethomepage.dev/widget.key: "{{`{{HOMEPAGE_VAR_SABNZBD_TOKEN}}`}}"
         hostnames:
           - "{{ .Release.Name }}.${SECRET_OG_DOMAIN}"
         parentRefs:
