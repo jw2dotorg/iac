@@ -15,6 +15,12 @@ spec:
     monitoring:
       enabled: true
       createPrometheusRules: true
+      prometheusRuleOverrides:
+        CephNodeDiskspaceWarning:
+          expr: >-
+            (predict_linear(node_filesystem_free_bytes{device=~"/.*"}[2d], 3600 * 24 * 5) < 0
+            and (node_filesystem_free_bytes{device=~"/.*"} / node_filesystem_size_bytes{device=~"/.*"}) < 0.25)
+            * on(cluster, instance) group_left(nodename) node_uname_info
     toolbox:
       enabled: true
     cephClusterSpec:
@@ -95,6 +101,30 @@ spec:
             memory: 50Mi
           limits:
             memory: 200Mi
+        mgr-sidecar:
+          requests:
+            cpu: 10m
+            memory: 20Mi
+          limits:
+            memory: 100Mi
+        crashcollector:
+          requests:
+            cpu: 10m
+            memory: 16Mi
+          limits:
+            memory: 60Mi
+        logcollector:
+          requests:
+            cpu: 10m
+            memory: 16Mi
+          limits:
+            memory: 128Mi
+        exporter:
+          requests:
+            cpu: 10m
+            memory: 24Mi
+          limits:
+            memory: 128Mi
       storage:
         useAllNodes: true
         useAllDevices: true
@@ -184,8 +214,8 @@ spec:
               limits:
                 memory: "2Gi"
               requests:
-                cpu: "100m"
-                memory: "512Mi"
+                cpu: "25m"
+                memory: "256Mi"
             instances: 1
             priorityClassName: system-cluster-critical
         storageClass:
