@@ -99,7 +99,8 @@ loki.process "pod_logs" {
     selector = "{namespace=\"storage\", pod=~\"garage-.*\"}"
 
     stage.drop {
-      expression          = "INFO garage_api_common::generic_server"
+      // Garage emits ANSI color codes between INFO and the module name.
+      expression          = "INFO.*garage_api_common::generic_server"
       drop_counter_reason = "garage_http_access_info"
     }
   }
