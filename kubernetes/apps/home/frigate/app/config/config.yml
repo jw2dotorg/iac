@@ -44,6 +44,9 @@ objects:
     - cat
     - car
     - bicycle
+  filters:
+    cat:
+      max_area: 0.05 # 5% of frame; filters large shadow false positives
 
 face_recognition:
   enabled: true
