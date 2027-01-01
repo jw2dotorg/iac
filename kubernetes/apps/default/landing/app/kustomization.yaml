@@ -8,5 +8,6 @@ configMapGenerator:
     files:
       - assets/index.html
       - assets/abtw-wordmark.svg
+      - assets/abtw-logo.svg
 generatorOptions:
   disableNameSuffixHash: true
