@@ -27,6 +27,7 @@ spec:
               SERVER_ROOT: /public
               SERVER_HEALTH: "true"
               SERVER_LOG_LEVEL: warn
+              SERVER_DISABLE_SYMLINKS: "false"
             probes:
               liveness: &probes
                 enabled: true
