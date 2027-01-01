@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <title>abtw</title>
+  <defs>
+    <linearGradient id="abtw-slash" x1="138" y1="22" x2="32" y2="234" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#80E3FF"/>
+      <stop offset="46%" stop-color="#22A7E8"/>
+      <stop offset="100%" stop-color="#0E6DA3"/>
+    </linearGradient>
+    <linearGradient id="abtw-wing" x1="146" y1="78" x2="226" y2="234" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E9FE2"/>
+      <stop offset="55%" stop-color="#0E699C"/>
+      <stop offset="100%" stop-color="#07446B"/>
+    </linearGradient>
+    <linearGradient id="abtw-bar" x1="95" y1="181" x2="161" y2="181" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#82E4FF"/>
+      <stop offset="100%" stop-color="#1793D1"/>
+    </linearGradient>
+  </defs>
+  <path d="M 128,22 L 148,62 L 62,234 L 22,234 Z" fill="url(#abtw-slash)"/>
+  <path d="M 136,118 L 156,78 L 234,234 L 194,234 Z" fill="url(#abtw-wing)"/>
+  <path d="M 110,166 L 146,166 L 161,196 L 95,196 Z" fill="url(#abtw-bar)"/>
+</svg>
