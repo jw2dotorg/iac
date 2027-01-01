@@ -11,6 +11,7 @@ resources:
   - ./namespace.yaml
   - ./homepage/ks.yaml
   - ./echo/ks.yaml
+  - ./landing/ks.yaml
   - ./esphome/ks.yaml
   - ./openspeedtest/ks.yaml
   - ./karakeep/ks.yaml
