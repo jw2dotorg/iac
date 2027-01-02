@@ -11,5 +11,11 @@ configMapGenerator:
         grafana_dashboard: "1"
     files:
       - cluster-alerts.json=./dashboards/cluster-alerts.json
+  - name: proxmox-backups-dashboard
+    options:
+      labels:
+        grafana_dashboard: "1"
+    files:
+      - proxmox-backups.json=./dashboards/proxmox-backups.json
 generatorOptions:
   disableNameSuffixHash: true
